@@ -7,10 +7,10 @@ inherit module
 DEPENDS += "bc-native"
 
 SRCREV = "308919f005f439de433aac977f925bb57f59acf4"
-SRC_URI = "git://github.com/ROCKNIX/RTL8733BU.git;protocol=https;branch=v5.15.12-126-wb"
+SRC_URI = "git://github.com/ROCKNIX/RTL8733BU.git;protocol=https;branch=v5.15.12-126-wb file://0001-Support_kernel_7_3.patch"
 
 do_compile() {
-	make KSRC=${STAGING_KERNEL_DIR} KVER=${KERNEL_VERSION}
+	make KSRC=${STAGING_KERNEL_DIR} KVER=${KERNEL_VERSION} USER_EXTRA_CFLAGS="-I${S}/include"
 }
 
 do_install() {
