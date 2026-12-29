@@ -1,5 +1,5 @@
 
-COMPATIBLE_MACHINE:gwcv4 = "gwcv4"
+COMPATIBLE_MACHINE:gwcv5 = "gwcv5"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}:"
 
@@ -10,8 +10,8 @@ unset KBUILD_DEFCONFIG
 SRC_URI += " file://defconfig \
              file://0001-Add_engicam_dts.patch \
              file://0002-Add_idscount.patch \
-             file://microgea-mx6ull-gwcv4-dts1.dts \
-             file://microgea-mx6ull-gwcv4-dts2.dts \
+             file://microgea-mx6ull-gwcv5-dts1.dts \
+             file://microgea-mx6ull-gwcv5-dts2.dts \
            "
 
 do_compile:prepend() {

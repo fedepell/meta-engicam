@@ -1,3 +1,4 @@
+
 Upstream-Status: Inappropriate [internal]
 
 diff -ruN u-boot-imx-2025.04/arch/arm/dts/microgea-mx6ull.dts u-boot-imx-2025.04-b/arch/arm/dts/microgea-mx6ull.dts
@@ -35,7 +36,7 @@ diff -ruN u-boot-imx-2025.04/configs/microgea_mx6ull_sd_defconfig u-boot-imx-202
 +CONFIG_LZMA=y
 diff -ruN u-boot-imx-2025.04/include/configs/microgea-mx6ull.h u-boot-imx-2025.04-b/include/configs/microgea-mx6ull.h
 --- u-boot-imx-2025.04/include/configs/microgea-mx6ull.h	2026-08-08 04:37:37.194850707 +0200
-+++ u-boot-imx-2025.04-b/include/configs/microgea-mx6ull.h	2026-08-29 06:29:24.370840199 +0200
++++ u-boot-imx-2025.04-b/include/configs/microgea-mx6ull.h	2026-12-29 04:20:14.998567324 +0100
 @@ -25,7 +25,7 @@
  #else
  #define BOOT_FDT "try"
@@ -66,7 +67,7 @@ diff -ruN u-boot-imx-2025.04/include/configs/microgea-mx6ull.h u-boot-imx-2025.0
 +	"BOOT_ORDER=rootfs.0 rootfs.1\0" \
 +	"BOOT_rootfs.0_LEFT=3\0" \
 +	"BOOT_rootfs.1_LEFT=3\0" \
-+	"fdt_file=/boot/microgea-mx6ull-gwcv4-dts2.dtb\0" \
++	"fdt_file=/boot/microgea-mx6ull-gwcv5-dts2.dtb\0" \
  	"fdt_addr=0x83000000\0" \
  	"fdt_high=0xffffffff\0"	  \
  	"tee_addr=0x84000000\0" \
@@ -76,7 +77,7 @@ diff -ruN u-boot-imx-2025.04/include/configs/microgea-mx6ull.h u-boot-imx-2025.0
 -		"root=ubi0:rootfs rootfstype=ubifs "		     \
 +	"rootpart=rootfs.0\0" \
 +	"getpinval=mw.l 0x209C004 0x0;md.l 0x209c008 1;setexpr.b GWCHI *0x209c00b \\\\& 0xC0;setexpr GWCHW ${GWCHI} \\\\/ 0x20;setexpr.b GWCLO *0x209c00a \\\\\& 0x80;setexpr GWCHI ${GWCLO} \\\\/ 0x80;setexpr GWCHW ${GWCHW} \\\\+ ${GWCHI}; setexpr GWCHW ${GWCHW} \\\\+ 1\0" \
-+	"setfdt=run getpinval;print GWCHW;setenv fdt_file \"/boot/microgea-mx6ull-gwcv4-dts${GWCHW}.dtb\";\0" \
++	"setfdt=run getpinval;print GWCHW;setenv fdt_file \"/boot/microgea-mx6ull-gwcv5-dts${GWCHW}.dtb\";\0" \
 +	"setargs=setenv bootargs console=ttymxc0,115200 ubi.mtd=rootfs ubi.mtd=data root=ubi0:${rootpart} rootfstype=ubifs rauc.slot=${rootpart} " \
  		BOOTARGS_CMA_SIZE \
 -		MFG_NAND_PARTITION \
@@ -134,7 +135,7 @@ diff -ruN u-boot-imx-2025.04/include/configs/microgea-mx6ull.h u-boot-imx-2025.0
  	"fdt_high=0xffffffff\0" \
  	"initrd_high=0xffffffff\0" \
 -	"fdt_file=imx6ull-microgea-microdev-rev3.dtb\0" \
-+	"fdt_file=microgea-mx6ull-gwcv4-dts2.dtb\0" \
++	"fdt_file=microgea-mx6ull-gwcv5-dts2.dtb\0" \
  	"fdt_addr=0x83000000\0" \
  	"tee_addr=0x84000000\0" \
  	"tee_file=undefined\0" \
