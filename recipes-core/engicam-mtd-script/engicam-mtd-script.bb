@@ -18,6 +18,8 @@ SRC_URI = "file://prboot.sh \
            file://fw_savenv.sh \
 	   file://copyright"
 
+S = "${UNPACKDIR}"
+
 do_install () {
 	install -d ${D}${bindir}
 	install -m 0755 ${UNPACKDIR}/prboot.sh ${D}${bindir}/prboot.sh

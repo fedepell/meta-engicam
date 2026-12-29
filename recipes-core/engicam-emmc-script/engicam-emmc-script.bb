@@ -12,7 +12,7 @@ SRC_URI = "file://tftp_rqs_sdcard.sh \
 	   file://tftp_rqs_fs.sh \
 	   file://copyright"
 
-
+S = "${UNPACKDIR}"
 
 do_install () {
 	install -d ${D}${bindir}
